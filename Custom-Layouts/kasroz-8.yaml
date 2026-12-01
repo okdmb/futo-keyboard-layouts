@@ -1,0 +1,58 @@
+name: "KASROZ 8.0"
+rowHeightMode: FillHeight
+bottomRowHeightMode: Flexible
+layoutSetOverrides:
+  symbols: "clearflow_symbols"
+  symbolsShifted: "clearflow_symbols_shift"
+attributes:
+  moreKeyMode: OnlyExplicit
+rows:
+  - letters:
+      - {type: base, spec: "!icon/delete_key|!code/key_delete", attributes: {width: FunctionalKey, style: Functional, anchored: true, showPopup: false, moreKeyMode: OnlyExplicit, repeatableEnabled: true, rowSpan: 2}}
+      - $shift
+      - [g, "!icon/action_select_all|!code/action_select_all", "!icon/action_copy|!code/action_copy", "!icon/action_cut|!code/action_cut"]
+      - [d, "1", "!"]
+      - [n, "2", "@"]
+      - [m, "3", "#"]
+      - ["!", "!icon/action_paste|!code/action_paste", "!icon/action_clipboard_history|!code/action_clipboard_history"]
+      - {type: base, spec: "!icon/delete_key|!code/key_delete", attributes: {width: FunctionalKey, style: Functional, anchored: true, showPopup: false, moreKeyMode: OnlyExplicit, repeatableEnabled: true, rowSpan: 2}}
+  - letters:
+      - $gap
+      - [k, "&"]
+      - [a, "@"]
+      - [s, "4", "$"]
+      - [r, "5", "%|%"]
+      - [o, "6", "^"]
+      - [z, "0", ")"]
+      - $gap
+  - letters:
+      - {type: base, spec: "!icon/space_key_for_number_layout|!code/key_space", attributes: {width: Grow, style: Functional, showPopup: false, longPressEnabled: true, moreKeyMode: OnlyExplicit, rowSpan: 2}}
+      - [h, "(", "[", "{"]
+      - [e, ")", "]", "}"]
+      - [t, "7", "&"]
+      - [i, "8", "*"]
+      - [u, "9", "("]
+      - [f, "/", "\\"]
+      - {type: base, spec: "!icon/space_key_for_number_layout|!code/key_space", attributes: {width: Grow, style: Functional, showPopup: false, longPressEnabled: true, moreKeyMode: OnlyExplicit, rowSpan: 2}}
+  - letters:
+      - $gap
+      - [y, "="]
+      - [c, "+"]
+      - [l, "_"]
+      - [p, "-"]
+      - [b, ":", ";"]
+      - [q, "?", "!"]
+      - $gap
+  - letters:
+      - $symbols
+      - [",", "!icon/action_emoji|!code/action_emoji", "!icon/action_switch_language|!code/action_switch_language", "!icon/settings_key|!code/action_settings", "!icon/action_keyboard_modes|!code/action_keyboard_modes"]
+      - [w, "!icon/action_redo|!code/action_redo"]
+      - [v, "*", "!icon/action_paste|!code/action_paste", "!icon/action_clipboard_history|!code/action_clipboard_history"]
+      - [x, '"', "!icon/action_cut|!code/action_cut"]
+      - [j, "'"]
+      - type: base
+        spec: "."
+        moreKeys: ["!icon/action_undo|!code/action_undo"]
+      - $enter
+  - bottom: []
+    rowHeight: 0
