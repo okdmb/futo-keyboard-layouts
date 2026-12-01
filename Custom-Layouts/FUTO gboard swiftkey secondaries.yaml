@@ -1,0 +1,10 @@
+name: Gboard+
+description: +Gboard
+bottomRowHeightMode: Flexible
+numberRowMode: AlwaysDisabled
+attributes: {moreKeyMode: OnlyExplicit}
+rows:
+  - letters: [[1,¹,½,⅓,¼,⅕,⅙,⅐,⅛,⅑,⅒],[2,²,⅔,⅖],[3,³,¾,⅗,⅜],[4,⁴,⅘],[5,⁵,⅚,⅝],[6,⁶],[7,⁷,⅞],[8,⁸],[9,⁹],[0,⁰,∅,ⁿ]]
+  - letters: [[q,"%|%"], [w,\,^], [e,"|",ē,ê,ë,è,é,ě,ę,ė], [r,=,ř], [t,"[",þ,ț,ť], [y,"]","!icon/action_redo|!code/action_redo",ý], [u,"<",ū,ü,ù,û,ú,ů,ű], [i,">",ì,ï,ī,î,í,ı], [o,"{",õ,ō,ø,œ,ò,ö,ô,ó], [p,"}"]]
+  - letters: [[a,"@","!icon/action_select_all|!code/action_select_all",æ,ã,å,ā,à,á,â,ä,ą,ă,å], [s,"#",ß,ș,š,ş,ś], [d,£,$,€,¥,¢,ð,ď], [f,"_"], [g,"&",ğ], [h,"-"], [j,"+"], [k,(], [l,),ĺ,ľ,ł]]
+  - letters: [[z,"*","!icon/action_undo|!code/action_undo",ź,ž,ż], [x,"\"","!icon/action_cut|!code/action_cut"], [c,"'","!icon/action_copy|!code/action_copy",ç,č,ć], [v,":","!icon/action_paste|!code/action_paste"], [b,;], [n,"!",ñ,ň,ń], [m,"?"]]

@@ -1,0 +1,76 @@
+name: "KASROZ 9.0"
+rowHeightMode: FillHeight
+bottomRowHeightMode: Flexible
+layoutSetOverrides:
+  symbols: "clearflow_symbols"
+  symbolsShifted: "clearflow_symbols_shift"
+attributes:
+  moreKeyMode: OnlyExplicit
+overrideWidths:
+  Custom1: 0.3
+  Custom2: 0.2 # Rightmost key in each row.
+  Custom3: 0.16 # Five keys share the remaining width in each typing row.
+rows:
+  - splittable: false
+    letters:
+      - {type: shift, attributes: {width: Custom2}}
+      - {type: base, spec: "!icon/space_key_for_number_layout|!code/key_space", attributes: {width: Custom1, style: Functional, showPopup: false, longPressEnabled: true, moreKeyMode: OnlyExplicit}}
+      - {type: base, spec: "!icon/delete_key|!code/key_delete", attributes: {width: Custom1, style: Functional, anchored: true, showPopup: false, moreKeyMode: OnlyExplicit, repeatableEnabled: true}}
+      - {type: enter, attributes: {width: Custom2}}
+  - attributes: {width: Custom3}
+    letters:
+      - {type: symbols, attributes: {width: Custom3}}
+      - [g, "!icon/action_select_all|!code/action_select_all", "!icon/action_copy|!code/action_copy", "!icon/action_cut|!code/action_cut"]
+      - [d, "1", "!"]
+      - [n, "2", "@"]
+      - [m, "3", "#"]
+      - type: base
+        spec: "!"
+        attributes: {width: Custom2}
+        moreKeys: ["!icon/action_paste|!code/action_paste", "!icon/action_clipboard_history|!code/action_clipboard_history"]
+  - attributes: {width: Custom3}
+    letters:
+      - [k, "&"]
+      - [a, "@"]
+      - [s, "4", "$"]
+      - [r, "5", "%|%"]
+      - [o, "6", "^"]
+      - type: base
+        spec: z
+        attributes: {width: Custom2}
+        moreKeys: ["0", ")"]
+  - attributes: {width: Custom3}
+    letters:
+      - [h, "(", "[", "{"]
+      - [e, ")", "]", "}"]
+      - [t, "7", "&"]
+      - [i, "8", "*"]
+      - [u, "9", "("]
+      - type: base
+        spec: f
+        attributes: {width: Custom2}
+        moreKeys: ["/", "\\"]
+  - attributes: {width: Custom3}
+    letters:
+      - [y, "="]
+      - [c, "+"]
+      - [l, "_"]
+      - [p, "-"]
+      - [b, ":", ";"]
+      - type: base
+        spec: q
+        attributes: {width: Custom2}
+        moreKeys: ["?", "!"]
+  - attributes: {width: Custom3}
+    letters:
+      - [",", "!icon/action_emoji|!code/action_emoji", "!icon/action_switch_language|!code/action_switch_language", "!icon/settings_key|!code/action_settings", "!icon/action_keyboard_modes|!code/action_keyboard_modes"]
+      - [w, "!icon/action_redo|!code/action_redo"]
+      - [v, "*", "!icon/action_paste|!code/action_paste", "!icon/action_clipboard_history|!code/action_clipboard_history"]
+      - [x, '"', "!icon/action_cut|!code/action_cut"]
+      - [j, "'"]
+      - type: base
+        spec: "."
+        attributes: {width: Custom2}
+        moreKeys: ["!icon/action_undo|!code/action_undo"]
+  - bottom: []
+    rowHeight: 0

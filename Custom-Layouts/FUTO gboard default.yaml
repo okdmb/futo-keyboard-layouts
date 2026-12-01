@@ -1,0 +1,9 @@
+name: "Gboard default"
+description: "Gboard default"
+bottomRowHeightMode: Flexible
+numberRowMode: AlwaysDisabled
+attributes: {moreKeyMode: OnlyExplicit}
+rows:
+  - letters: [[q,1], [w,2], [e,3,ē,ê,ë,è,é], [r,4], [t,5], [y,6,"!icon/action_redo|!code/action_redo"], [u,7,ū,ü,ù,û,ú], [i,8,ì,ï,ī,î,í], [o,9,õ,ō,ø,œ,ò,ö,ô,ó], [p,0]]
+  - letters: [[a,"@","!icon/action_select_all|!code/action_select_all",æ,ã,å,ā,à,á,â,ä], [s,"#",ß], [d,£,$,€,¥,¢], [f,"_"], [g,"&"], [h,"-"], [j,"+"], [k,(], [l,)]]
+  - letters: [[z,"*","!icon/action_undo|!code/action_undo"], [x,"\"","!icon/action_cut|!code/action_cut"], [c,"'","!icon/action_copy|!code/action_copy"], [v,":","!icon/action_paste|!code/action_paste"], [b,;], [n,"!"], [m,"?"]]

@@ -1,0 +1,92 @@
+<LeftMouse>name: mb#
+numberRowMode: AlwaysDisabled #numpad & *no action*
+languages: [en_US,nl,de] #FIXME
+description: qwert#
+
+rowHeightMode: FillHeight
+bottomRowHeightMode: Flexible
+attributes: &gat {moreKeyMode: OnlyExplicit}
+
+rows:
+- letters:
+  - [q,'%|%',1] #"If you want a literal % symbol, use %|%."
+  - [w,\,2]
+  - [e,'|',3, '!icon/action_emoji|!code/action_emoji', è,ë,é]
+        #shift: É,È,Ë
+  - [r,=,4]
+  - [t,'[',5]
+  - &grow {type: delete, attributes: {width: Grow}} #swipe l,r
+  - 1
+  - 2
+  - 3
+  splittable: false #"Grow not supported in splittable rows."
+
+- letters:
+  - {type: case, normal: &fun {type: base, spec:
+            '!icon/action_text_edit|!code/action_text_edit',
+            hint: shift...,
+            attributes: &fat {width: Regular, style: Functional}},
+        shiftedManually: {type: symbols, attributes: *fat}}
+  - [y,']',6, '!icon/action_redo|!code/action_redo']
+  - [u,<,7,ü]
+  - [i,'>',8,ĳ,ï]
+  - [o,'{',9,œ,ö]
+  - [p,'}',0, '⇐|!code/key_action_previous'] #!icon...='<'
+  - &rep {<<: *fun, spec: '!icon/action_up|!code/action_up',
+        attributes: {<<: *fat, repeatableEnabled: true}, hint:}
+  - 4
+  - 5
+  - 6
+
+- letters:
+  - [a,'@', '!icon/action_select_all|!code/action_select_all',
+        æ,á,à,ä]
+  - [s,'#',ß]
+  - [d,€,$,£]
+  - [f,_,␣]
+  - [g,'&']
+  - {<<: *rep, spec: '!icon/action_left|!code/action_left'}
+  - {<<: *rep, spec: '!icon/action_right|!code/action_right'}
+  - 7
+  - 8
+  - 9
+
+- letters:
+  - {<<: *grow, type: shift}
+  - [h,'-',&his "!icon/action_clipboard_history\
+        |!code/action_clipboard_history"]
+  - [j,+]
+  - [k,&x2 '!autoColumnOrder!2', (,'[',<,'{']
+  - [l,*x2,),']','>','}']
+  - {<<: *rep, spec: '!icon/action_down|!code/action_down'}
+  - {type: base, spec: ',', moreKeys: [*x2,
+        '!icon/settings_key|!code/action_settings',
+        "!icon/action_keyboard_modes\
+        |!code/action_keyboard_modes",
+        "!icon/action_switch_language\
+        |!code/action_switch_language",
+#Set transparancy=0 to ignore background image and only
+#change colors=hue+saturation+brightness.
+        '!icon/action_themes|!code/action_themes']}
+  - 0
+  - {type: base, spec: ., hint: Tab... /, moreKeys: [/,
+        '!icon/tab_key|0x9', █,"\x60",^,'~']} #tab, backquote
+  splittable: false
+
+- bottom:
+  - [z,'*', '!icon/action_undo|!code/action_undo']
+  - [x,'"', '!icon/action_cut|!code/action_cut']
+  - [c,"'", '!icon/action_copy|!code/action_copy', *his,ç,¢]
+  - [v,':', '!icon/action_paste|!code/action_paste']
+  - [b,;, '!icon/action_bugs|!code/action_bugs']
+  - [n,'!',',', '⇒|!code/key_action_next'] #!icon...='>'
+  - [m,'?',., '!icon/action_mem_dbg|!code/action_mem_dbg']
+#futo: issues #1231: "Shift+Swipe on space bar".
+  - $space #shift+swipe spacebar=select!
+#  - $enter
+  - {type: enter, attributes: *fat} #bigger $space.
+#"Bottom row does not inherit the keyboard's attributes
+# by default, so the global moreKeyMode will be ignored
+# there."
+  attributes: *gat #defaults to width: Regular, style: Normal?
+

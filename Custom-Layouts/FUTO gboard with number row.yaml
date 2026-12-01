@@ -1,0 +1,10 @@
+name: Gboard
+description: "Gboard Clone"
+bottomRowHeightMode: Flexible
+numberRowMode: AlwaysDisabled
+attributes: {moreKeyMode: OnlyExplicit}
+rows:
+  - letters: [[1,¹,½,⅓,¼,⅕,⅙,⅐,⅛,⅑,⅒],[2,²,⅔,⅖],[3,³,¾,⅗,⅜],[4,⁴,⅘],[5,⁵,⅚,⅝],[6,⁶],[7,⁷,⅞],[8,⁸],[9,⁹],[0,⁰,∅,ⁿ]]
+  - letters: [[q,"%|%"], [w,\], [e,"|",ē,ê,ë,è,é], [r,=], [t,"["], [y,"]","!icon/action_redo|!code/action_redo"], [u,"<",ū,ü,ù,û,ú], [i,">",ì,ï,ī,î,í], [o,"{",õ,ō,ø,œ,ò,ö,ô,ó], [p,"}"]]
+  - letters: [[a,"@","!icon/action_select_all|!code/action_select_all",æ,ã,å,ā,à,á,â,ä], [s,"#",ß], [d,£,$,€,¥,¢], [f,"_"], [g,"&"], [h,"-"], [j,"+"], [k,(], [l,)]]
+  - letters: [[z,"*","!icon/action_undo|!code/action_undo"], [x,"\"","!icon/action_cut|!code/action_cut"], [c,"'","!icon/action_copy|!code/action_copy"], [v,":","!icon/action_paste|!code/action_paste"], [b,;], [n,"!"], [m,"?"]]

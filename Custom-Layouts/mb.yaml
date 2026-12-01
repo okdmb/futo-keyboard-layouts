@@ -1,0 +1,271 @@
+name: mb
+numberRowMode: AlwaysEnabled #config
+#numberRowMode: AlwaysDisabled #config
+languages: [en_US, nl, de]
+description: qWIDErty
+rowHeightMode: FillHeight
+bottomRowHeightMode: Flexible
+#bottomRowWidthMode: Identical # functional keys only
+minimumBottomRowFunctionalKeyWidth: 0.142857 # 1/7
+#autoShift: false
+attributes: &gat {moreKeyMode: OnlyExplicit}
+overrideWidths: {Custom1: 0.2142857} # enter = 1.5 * 1/7
+
+# For type: flick, see the Japanese layout. For swipeLetter on a base key,
+# see AZERTY or PC QWERTY. For layoutSetOverrides, supportsSplit, and
+# type: actionKeySelect, see ClearFlow.
+# The language switch key switches keyboards and may work better than subKeyboards.
+# To cancel a keypress, move your finger off the keyboard (also useful for checking moreKeys).
+
+rows:
+  - numbers:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - type: action
+        fallbackKey: &fun
+          type: base
+          # Workaround in text editors: copy + backspace = cut.
+          spec: &cut '!icon/action_cut|!code/action_cut'
+          attributes: &fat {style: Functional, width: Grow, showPopup: false}
+        attributes: {<<: *fat, longPressEnabled: true}
+    attributes: &nat {width: Regular, style: NoBackground}
+    rowHeight: 1.0 # default number row height is 0.8
+
+  - numbers:
+      - {<<: *fun, spec: &un '!icon/action_undo|!code/action_undo'}
+      - '7'
+      - '8'
+      - '9'
+      - '0'
+      - {<<: *fun, spec: &re '!icon/action_redo|!code/action_redo'}
+    attributes: *nat
+    rowHeight: 1.0
+
+  - numRowMode: Filler # if numbers are shown
+    letters:
+      - [q, '%|%', '1'] # Use %|% for a literal percent symbol.
+      - [w, '\', '2']
+      - [e, '|', '3', &emo '!icon/action_emoji|!code/action_emoji', è, ë, é]
+      - [r, '=', '4']
+      - [t, '[', '5']
+      - [y, ']', '6', *re]
+      - &bs {type: delete, attributes: {width: Grow}}
+    splittable: false # Grow is not supported in splittable rows.
+
+  - numRowMode: Hideable # if numbers are hidden
+    letters:
+      # autoXScale applies only to the label, not to the hint.
+      # Alternative labels: 'q¹|q', 'w²|w', 'e³|e', 'r⁴|r', 't⁵|t', 'y⁶|y'.
+      - {type: base, spec: q, moreKeys: ['1', '%|%'], hint: '% 1'}
+      - {type: base, spec: w, moreKeys: ['2', '\'], hint: '\ 2'}
+      - {type: base, spec: e, moreKeys: ['3', '|', *emo, è, ë, é], hint: '| 3'}
+      - {type: base, spec: r, moreKeys: ['4', '='], hint: '= 4'}
+      - {type: base, spec: t, moreKeys: ['5', '['], hint: '[ 5'}
+      - {type: base, spec: y, moreKeys: ['6', ']', *re], hint: '] 6'}
+      - *bs
+    #attributes: &lat {showPopup: false}
+    splittable: false
+
+  - numRowMode: Filler
+    letters:
+      - &edit {<<: *fun, spec: '!icon/action_text_edit|!code/action_text_edit'}
+      - [u, '<', '7', ü]
+      - [i, '>', '8', ĳ, ï]
+      - [o, '{', '9', œ, ö]
+      - [p, '}', '0', &pr '⇐|!code/key_action_previous']
+      - &rep {<<: *fun, spec: '!icon/action_up|!code/action_up', attributes: {<<: *fat, repeatableEnabled: true}}
+    splittable: false
+
+  - numRowMode: Hideable
+    letters:
+      - *edit
+      # Alternative labels: 'u⁷|u', 'i⁸|i', 'o⁹|o', 'p⁰|p'.
+      - {type: base, spec: u, moreKeys: ['7', '<', ü], hint: '< 7'}
+      - {type: base, spec: i, moreKeys: ['8', '>', ĳ, ï], hint: '> 8'}
+      - {type: base, spec: o, moreKeys: ['9', '{', œ, ö], hint: '{ 9'}
+      - {type: base, spec: p, moreKeys: ['0', '}', *pr], hint: '} 0'}
+      - *rep
+    #attributes: *lat
+    splittable: false
+
+  - letters:
+      - [a, '@', '!icon/action_select_all|!code/action_select_all', æ, á, à, ä]
+      - [s, '#', ß]
+      - [d, €, '$', £]
+      - [f, _, ␣]
+      - [g, '&']
+      - &l {<<: *rep, spec: '!icon/action_left|!code/action_left'}
+      - &r {<<: *rep, spec: '!icon/action_right|!code/action_right'}
+    splittable: false
+
+  - letters:
+      - &shift {<<: *bs, type: shift}
+      - [h, '-', &his '!icon/action_clipboard_history|!code/action_clipboard_history']
+      - [j, '+']
+      - [k, &x2 '!autoColumnOrder!2', '(', '[', '<', '{']
+      - [l, *x2, ')', ']', '>', '}']
+      - &down {<<: *rep, spec: '!icon/action_down|!code/action_down'}
+    splittable: false
+
+  - letters:
+      - [z, '*', *un]
+      - [x, '"', *cut]
+      - [c, "'", '!icon/action_copy|!code/action_copy', *his, ç, ¢]
+      - [v, ':', '!icon/action_paste|!code/action_paste']
+      - [b, ';', '!icon/action_bugs|!code/action_bugs']
+      - [n, '!', ',', '⇒|!code/key_action_next']
+      - [m, '?', '.', '!icon/action_mem_dbg|!code/action_mem_dbg']
+
+  - bottom:
+      - &b1
+        type: case
+        normal:
+          type: base
+          hint: " \u0307 \u0307 \u0307 🔡" # combining dot above
+          # $symbols remembers the last used layout (symbols or numbers).
+          spec: '!icon/numpad|!code/key_to_number_layout'
+          moreKeys:
+            - '🔡|!code/key_to_alt_0_layout'
+            - 'π...|!code/key_to_alt_1_layout'
+            - '☮...|!code/key_to_alt_2_layout'
+          attributes: &bat {<<: *fat, width: FunctionalKey}
+        shiftedManually:
+          type: base
+          attributes: {<<: *bat, longPressEnabled: true}
+          spec: &lan '!icon/action_switch_language|!code/action_switch_language'
+      - &b2
+        type: base
+        spec: ','
+        moreKeys:
+          - *x2
+          - '!icon/settings_key|!code/action_settings'
+          - '!icon/action_keyboard_modes|!code/action_keyboard_modes'
+          - *lan
+          - '!icon/action_themes|!code/action_themes'
+        attributes: &norm {<<: *bat, style: Normal}
+      - &b3 $space # Shift + swipe on space selects text (FUTO issue #1231).
+      - &b4 $optionalzwnj
+      - &b5
+        type: base
+        spec: '.'
+        hint: Tab... /
+        attributes: *norm
+        moreKeys:
+          - '!autoColumnOrder!4'
+          - '/'
+          - '!icon/tab_key|!code/key_tab'
+          - "a\u0332|\u0332" # combining underline
+          - " \u20eaa\u20ea|\u20ea" # combining strike
+          - "\x60" # backquote
+          - '█'
+          - '^'
+          - '~'
+      - &b6 {type: enter, attributes: {width: Custom1}}
+    # The bottom row does not inherit the keyboard attributes by default.
+    attributes: *gat
+
+altPages:
+  - - &nonr {numbers: [], rowHeight: 0} # alt0; suppress the default number row
+    - letters:
+        - {<<: *fun, spec: 𝗯𝗼𝗹𝗱, code: -20} # Alphabet1
+        - {<<: *fun, spec: 𝘪𝘵𝘢𝘭𝘪𝘤, code: -21} # Alphabet2
+      splittable: false
+    - bottom:
+        - &main
+          <<: *fun
+          spec: main
+          code: -19 # Alphabet0
+          attributes: &mat {<<: *fat, style: Action, shiftable: false}
+        - {<<: *fun, spec: 𝓼𝓬𝓻𝓲𝓹𝓽, code: -22} # Alphabet3
+
+  - - *nonr # alt1
+    - letters: α β γ δ ε ζ η
+    - letters: θ ι κ λ μ ν ξ
+    - letters: ο π ρ σ τ υ
+    - letters: φ χ ψ ω Γ Δ Θ
+    - letters: Λ Ξ Π Σ Φ Ψ Ω
+    - bottom: [*main, ±, ≈, ≠, ¬, °, ∞]
+      attributes: &aat {<<: *gat, width: FunctionalKey}
+
+  - - *nonr # alt2
+    - letters: ƒ £ ¢ ¥ © ® ™
+    - letters: ← → ↑ ↓ § 👓 🤓
+    - letters: 🖖 🤟 💘 🫶 🖕 👄 🍆
+    - letters: ☮ ♲ ⚠ ⛔ ☢ ☣ ☠
+    - letters: ♀ ♂ 📱 📞 👾 🤖 █
+    - bottom: [*main, ⇐, ⇒, ≤, ≥, ␣, ["<yaml>|\x60\x60\x60yaml\n\n\x60\x60\x60\n", futo_kb]]
+      attributes: *aat
+
+# Locked alternate pages that support shifting (FUTO issue #183).
+subKeyboards:
+  Alphabet1: # bold
+    rows:
+      - *nonr
+      - letters:
+          - {type: base, spec: 𝗾, moreKeys: [𝗤, 𝟭], hint: 𝓫𝓸𝓵𝓭 𝟭 𝗤}
+          - {type: base, spec: 𝘄, moreKeys: [𝗪, 𝟮], hint: 𝟮 𝗪}
+          - {type: base, spec: 𝗲, moreKeys: [𝗘, 𝟯], hint: 𝟯 𝗘}
+          - {type: base, spec: 𝗿, moreKeys: [𝗥, 𝟰], hint: 𝟰 𝗥}
+          - {type: base, spec: 𝘁, moreKeys: [𝗧, 𝟱], hint: 𝟱 𝗧}
+          - {type: base, spec: 𝘆, moreKeys: [𝗬, 𝟲], hint: 𝟲 𝗬}
+          - *bs
+        splittable: false
+      - letters:
+          - *edit
+          - {type: base, spec: 𝘂, moreKeys: [𝗨, 𝟳], hint: 𝟳 𝗨}
+          - {type: base, spec: 𝗶, moreKeys: [𝗜, 𝟴], hint: 𝟴 𝗜}
+          - {type: base, spec: 𝗼, moreKeys: [𝗢, 𝟵], hint: 𝟵 𝗢}
+          - {type: base, spec: 𝗽, moreKeys: [𝗣, 𝟬], hint: 𝟬 𝗣}
+          - *rep
+        splittable: false
+      - letters: [[𝗮, 𝗔], [𝘀, 𝗦], [𝗱, 𝗗], [𝗳, 𝗙], [𝗴, 𝗚], *l, *r]
+        splittable: false
+      - letters: [*shift, [𝗵, 𝗛], [𝗷, 𝗝], [𝗸, 𝗞], [𝗹, 𝗟], *down]
+        splittable: false
+      - letters: [[𝘇, 𝗭], [𝘅, 𝗫], [𝗰, 𝗖], [𝘃, 𝗩], [𝗯, 𝗕], [𝗻, 𝗡], [𝗺, 𝗠]]
+      - bottom: &bot
+          - <<: *b1
+            normal:
+              <<: *main
+              moreKeys: ['🔢|!code/key_to_number_layout']
+              attributes: {<<: *mat, width: FunctionalKey}
+          - *b2
+          - *b3
+          - *b4
+          - *b5
+          - *b6
+        attributes: *gat
+
+  Alphabet2: # italic
+    rows:
+      - *nonr
+      - letters: [[𝘲, 𝘘], [𝘸, 𝘞], [𝘦, 𝘌], [𝘳, 𝘙], [𝘵, 𝘛], [𝘺, 𝘠], *bs]
+        splittable: false
+      - letters: [*edit, [𝘶, 𝘜], [𝘪, 𝘐], [𝘰, 𝘖], [𝘱, 𝘗], *rep]
+        splittable: false
+      - letters: [[𝘢, 𝘈], [𝘴, 𝘚], [𝘥, 𝘋], [𝘧, 𝘍], [𝘨, 𝘎], *l, *r]
+        splittable: false
+      - letters: [*shift, [𝘩, 𝘏], [𝘫, 𝘑], [𝘬, 𝘒], [𝘭, 𝘓], *down]
+        splittable: false
+      - letters: [[𝘻, 𝘡], [𝘹, 𝘟], [𝘤, 𝘊], [𝘷, 𝘝], [𝘣, 𝘉], [𝘯, 𝘕], [𝘮, 𝘔]]
+      - bottom: *bot
+        attributes: *gat
+
+  Alphabet3: # script
+    rows:
+      - *nonr
+      - letters: [[𝓺, 𝓠], [𝔀, 𝓦], [𝓮, 𝓔], [𝓻, 𝓡], [𝓽, 𝓣], [𝔂, 𝓨], *bs]
+        splittable: false
+      - letters: [*edit, [𝓾, 𝓤], [𝓲, 𝓘], [𝓸, 𝓞], [𝓹, 𝓟], *rep]
+        splittable: false
+      - letters: [[𝓪, 𝓐], [𝓼, 𝓢], [𝓭, 𝓓], [𝓯, 𝓕], [𝓰, 𝓖], *l, *r]
+        splittable: false
+      - letters: [*shift, [𝓱, 𝓗], [𝓳, 𝓙], [𝓴, 𝓚], [𝓵, 𝓛], *down]
+        splittable: false
+      - letters: [[𝔃, 𝓩], [𝔁, 𝓧], [𝓬, 𝓒], [𝓿, 𝓥], [𝓫, 𝓑], [𝓷, 𝓝], [𝓶, 𝓜]]
+      - bottom: *bot
+        attributes: *gat
